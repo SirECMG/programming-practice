@@ -1,0 +1,51 @@
+-module(aoc20260101).
+
+%% API exports
+-export([main/1]).
+
+%%====================================================================
+%% API functions
+%%====================================================================
+
+
+%% escript Entry point
+main(_Args) ->
+    M = maps:new(),
+    Output = loop(M),
+    io:format("~p~n", [Output]),
+    erlang:halt(0).
+
+loop(M) ->
+    Num = list_to_integer(string:trim(io:get_line(""))),
+    case Num of
+        eof ->
+            M;
+        N ->
+            NewM = case maps:is_key(N, M) of
+                false ->
+                    maps:put(N, 1, M);
+                true ->
+                    Val = maps:get(N, M),
+                    maps:put(N, Val + 1, M)
+            end,
+            loop(NewM)
+    end.
+%%====================================================================
+%% Internal functions
+%%====================================================================
+%%
+%%
+%% Output:
+%%
+%% analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
+%% create a map and store the occurrences in that list. we can use an array.
+%%
+%% Input: list of numbers which are IDs
+%%
+%% details:
+%%
+%%
+%%
+%% notes/approach:
+%%
+%% we will need to parse every line. the id can be stored in an array, since the keys are ids. (keys are only two digits).
